@@ -1,0 +1,13 @@
+{
+  "name": "cse731-eventhub-e2e",
+  "private": true,
+  "description": "EventHub (React + Express + PostgreSQL) with a Playwright end-to-end test suite - CSE731 final project",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install && npm --prefix e2e install && cd e2e && npx playwright install chromium firefox webkit",
+    "db:reset": "npm --prefix server run db:reset",
+    "start:server": "npm --prefix server start",
+    "start:client": "npm --prefix client run dev",
+    "test": "npm --prefix e2e test",
+    "test:report": "npm --prefix e2e run report"
+  }
+}
