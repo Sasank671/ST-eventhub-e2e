@@ -1,0 +1,18 @@
+{
+  "name": "eventhub-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "start:test": "node --env-file=.env.test src/index.js",
+    "db:reset": "node --env-file=.env scripts/reset-db.js",
+    "db:reset:test": "node --env-file=.env.test scripts/reset-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
