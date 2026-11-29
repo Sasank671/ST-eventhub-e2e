@@ -7,3 +7,4 @@ e2e/playwright-report/
 e2e/blob-report/
 .DS_Store
 __pycache__/
+e2e/results/results.json

@@ -11,8 +11,10 @@ router.post('/register', async (req, res, next) => {
   try {
     const errors = validateRegistration(req.body);
     if (hasErrors(errors)) return res.status(400).json({ error: 'Please fix the highlighted fields', fields: errors });
-    const { name, email, password, role = 'attendee' } = req.body;
-    const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+    const { password, role = 'attendee' } = req.body;
+    const name = req.body.name.trim();
+    const email = req.body.email.trim().toLowerCase();
+    const existing = await pool.query('SELECT id FROM users WHERE lower(email) = $1', [email]);
     if (existing.rowCount > 0) return res.status(409).json({ error: 'Email already registered' });
     const hash = await bcrypt.hash(password, 10);
     const { rows } = await pool.query(
@@ -27,7 +29,10 @@ router.post('/register', async (req, res, next) => {
 router.post('/login', async (req, res, next) => {
   try {
     const { email, password } = req.body;
-    const { rows } = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+    const { rows } = await pool.query('SELECT * FROM users WHERE lower(email) = $1', [email.trim().toLowerCase()]);
     const user = rows[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({ error: 'Invalid email or password' });

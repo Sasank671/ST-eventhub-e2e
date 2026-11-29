@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
 import { requireAuth } from '../auth.js';
+import { idParam } from '../validate.js';
 
 const router = Router();
+router.param('id', idParam('Booking'));
 
 router.get('/me', requireAuth, async (req, res, next) => {
   try {
@@ -25,6 +27,10 @@ router.post('/:id/cancel', requireAuth, async (req, res, next) => {
     if (!booking || booking.user_id !== req.user.id) {
       await client.query('ROLLBACK');
       return res.status(404).json({ error: 'Booking not found' });
+    }
+    if (booking.status !== 'confirmed') {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: 'This booking is already cancelled' });
     }
     await client.query("UPDATE bookings SET status = 'cancelled' WHERE id = $1", [booking.id]);
     await client.query('UPDATE events SET seats_booked = seats_booked - $1 WHERE id = $2',
