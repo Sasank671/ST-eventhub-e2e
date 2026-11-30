@@ -32,7 +32,7 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, Paragraph, S
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "e2e" / "results"
 OUT = ROOT / "report" / "IMT2023120_IMT2023122_IMT2023527.pdf"
-REPO = "https://github.com/Sasank671/cse731-eventhub-e2e"
+REPO = "https://github.com/Sasank671/ST-eventhub-e2e"
 TEAM = [("Sasank", "IMT2023120"), ("R. Sreenivasa Raju", "IMT2023122"), ("Thrilochan", "IMT2023527")]
 COMMIT_BASE, COMMIT_FIX = "1e4d726", "8efb639"
 

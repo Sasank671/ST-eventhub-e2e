@@ -1,5 +1,5 @@
 {
-  "name": "cse731-eventhub-e2e",
+  "name": "st-eventhub-e2e",
   "private": true,
   "description": "EventHub (React + Express + PostgreSQL) with a Playwright end-to-end test suite - CSE731 final project",
   "scripts": {
