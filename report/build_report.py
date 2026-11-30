@@ -3,7 +3,7 @@
 
 Usage (from the repository root):
   python3 -m venv .venv && .venv/bin/pip install -r report/requirements.txt
-  .venv/bin/python report/build_report.py            # -> report/IMT2023120_IMT2023527.pdf
+  .venv/bin/python report/build_report.py            # -> report/IMT2023120_IMT2023122_IMT2023527.pdf
 
 Every pass/fail number comes from e2e/results/run1-baseline.json and run2-after-fixes.json.
 Uses the macOS Charter and Menlo fonts when present, otherwise Times and Courier.
@@ -31,9 +31,9 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, Paragraph, S
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "e2e" / "results"
-OUT = ROOT / "report" / "IMT2023120_IMT2023527.pdf"
+OUT = ROOT / "report" / "IMT2023120_IMT2023122_IMT2023527.pdf"
 REPO = "https://github.com/Sasank671/cse731-eventhub-e2e"
-TEAM = [("Sasank", "IMT2023120"), ("Thrilochan", "IMT2023527")]
+TEAM = [("Sasank", "IMT2023120"), ("R. Sreenivasa Raju", "IMT2023122"), ("Thrilochan", "IMT2023527")]
 COMMIT_BASE, COMMIT_FIX = "1e4d726", "8efb639"
 
 # ------------------------------------------------------------------ fonts
@@ -352,7 +352,7 @@ def build() -> None:
               ParagraphStyle("sub", parent=centre, fontSize=11, leading=14)),
          Spacer(1, 0.7 * cm),
          booktabs(cells([["Team member", "Roll no."]] + [[n, r] for n, r in TEAM], centre_from=9),
-                  [3.2 * cm, 3.2 * cm], align="CENTER"),
+                  [4.2 * cm, 3.2 * cm], align="CENTER"),
          Spacer(1, 0.5 * cm),
          para(f"<b>Repository:</b> <link href='{REPO}' color='#1F4FA0'>{esc(REPO)}</link>", centre),
          Spacer(1, 0.6 * cm),

@@ -11,7 +11,7 @@ tickets. This repository holds the application **and** its end-to-end test suite
 | Database | PostgreSQL 14+ (`pg` driver, parameterised SQL) |
 | Tests | Playwright Test 1.65 (UI + HTTP API), direct SQL checks with `pg` |
 
-Report: [`report/IMT2023120_IMT2023527.pdf`](report/IMT2023120_IMT2023527.pdf) ·
+Report: [`report/IMT2023120_IMT2023122_IMT2023527.pdf`](report/IMT2023120_IMT2023122_IMT2023527.pdf) ·
 Requirements used as the test basis: [`docs/requirements.md`](docs/requirements.md)
 
 ## Repository layout
@@ -90,4 +90,4 @@ workflow tests and fixed in `8efb639`. Details are in the report.
 
 ## Team
 
-Sasank (IMT2023120) · Thrilochan (IMT2023527)
+Sasank (IMT2023120) · R. Sreenivasa Raju (IMT2023122) · Thrilochan (IMT2023527)
